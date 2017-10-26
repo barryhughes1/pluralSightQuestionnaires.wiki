@@ -5,7 +5,7 @@ Now we create 'Composite' Lightning Component to list the Questionnaires.
 2. Change the code to the following:
 
 ```html
-<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction" access="global" >
+<aura:component implements="force:appHostable,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction" access="global" >
 	
 
 	<!-- 1. Attributes -->
