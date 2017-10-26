@@ -12,10 +12,7 @@ Now we create 'Composite' Lightning Component to display a Questionnaire to be c
 		// e.g. {{ recordTitle }}
 		var json = {
 		  "Title": "UAT Evaluation",
-		  "sections": [
-		    {
-		      "name": "Section 1",
-		      "questions": [
+		  "questions": [
 		        {
 		          "name": "QUEST-0001",
 		          "question__c": "1. I didn't experience issues in my database related to the performance of software, hardware or network.",
@@ -36,12 +33,7 @@ Now we create 'Composite' Lightning Component to display a Questionnaire to be c
 		          "help_text__c": "This question relates to the main database as well as the CMS connector.",
 		          "options": "AgreeValues",
 		          "comment_available__c": "Yes"
-		        }
-		      ]
-		    },
-		    {
-		      "name": "Section 2",
-		      "questions": [
+		        },
 		        {
 		          "name": "QUEST-0004",
 		          "question__c": "4. I didn't experience issues in my database related to the performance of software, hardware or network.",
@@ -63,13 +55,11 @@ Now we create 'Composite' Lightning Component to display a Questionnaire to be c
 		          "options": "AgreeValues",
 		          "comment_available__c": "Yes"
 		        }
-		      ]
-		    }    
-		  ]
+		    ]
 		};
 
 		component.set("v.pageTitle", json.Title);
-		component.set("v.sections", json.sections);
+		component.set("v.questions", json.questions);
 	},
 	handleSaveClick : function(component) {
         component.set("v.selectedQuestionnaireID", "");		
@@ -92,7 +82,7 @@ Now we create 'Composite' Lightning Component to display a Questionnaire to be c
 			type="String"
 			default="Questionnaire"
 			description="Title of the Questionnaires" />
-	<aura:attribute name="sections" 
+	<aura:attribute name="questions" 
 			type="Object[]"
 			default="[]"
 			description="Title of the Sections of Questionnaires" />
@@ -116,17 +106,11 @@ Now we create 'Composite' Lightning Component to display a Questionnaire to be c
 	</h2>
 
 
-   	<lightning:accordion activeSectionName="B">
-	  <aura:iteration items="{!v.sections}" var="section">
-	    <lightning:accordionSection name="{!section.name}" label="{!section.name}">
-		<!-- {% for question in section.questions %} -->
-		<aura:iteration items="{!section.questions}" var="question">
-        	    <c:Questionnaire_Answer question="{!question}" />
-      	        </aura:iteration>
-		<!-- {% endfor %} -->
-	     </lightning:accordionSection>
-	  </aura:iteration>
-        </lightning:accordion>
+	<!-- {% for question in section.questions %} -->
+	<aura:iteration items="{!v.questions}" var="question">
+            <c:Questionnaire_Answer question="{!question}" />
+      	</aura:iteration>
+	<!-- {% endfor %} -->
 
 	<div class="slds-box slds-m-around_x-small">
 	  <div class="slds-grid slds-wrap">
